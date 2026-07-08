@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="id">
+ <head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260708-01-ba9fa57"}');</script><script src="/_sdk/f432b76fb310b513.telemetry_sdk.js" integrity="sha512-9FJQ55EKmmqhyyik8BhrMVfm0+iYYfb8uOlRsjtkxJMEI97qOVEI4PnHohDjQAtvAep0IOEpdQ64eki0sz62ug=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petualangan Sudut</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fredoka:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <style>
+        body { font-family: 'Fredoka', 'DM Sans', sans-serif; }
+        .level-node { transition: transform 0.2s, box-shadow 0.2s; }
+        .level-node:not(.locked):hover { transform: scale(1.15); }
+        .locked { opacity: 0.5; cursor: not-allowed; }
+        .fade-in { animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        .bounce { animation: bounce 1s infinite; }
+        .angle-display { width: 120px; height: 120px; position: relative; margin: 0 auto; }
+        .angle-line { position: absolute; bottom: 50%; left: 50%; width: 55px; height: 3px; background: #f59e0b; transform-origin: left center; border-radius: 2px; }
+        .screen { display: none; }
+        .screen.active { display: flex; }
+    </style>
+  <script src="/_sdk/0179d719c431a79e.data_sdk.js" type="text/javascript" integrity="sha512-OsRvJkI5GkC3MJQcgotQYotpzrMSX415GiKKgvYdxQEEkzD/fdchShO2FMSy0PJr/tiINMXOk5Vl2zAgg6bUiA=="></script>
+  <script src="/_sdk/0b3af1c300e720aa.resizing_sdk.js" type="text/javascript" integrity="sha512-nX1P6oXZmEY5wCI2lUVg3BwKu1cr0yi+ZpXgZ0Yn90vkSwvpmyzBMvOyD6VLJUtBwFI2dSrw1b6OvORxSggw3w=="></script>
+ </head>
+ <body data-template-id="__page-root" class="min-h-screen overflow-hidden"><!-- OPENING SCREEN -->
+  <div id="screen-opening" class="screen active flex-col items-center justify-center min-h-screen p-6 text-center fade-in" style="min-height: calc(100 * min(var(--vh, 1vh), 1vh))">
+   <div class="max-w-md mx-auto">
+    <div class="text-6xl mb-4">
+     📐
+    </div>
+    <h1 data-template-id="game-title" class="canva-text text-4xl font-bold mb-2"></h1>
+    <p data-template-id="game-subtitle" class="canva-text text-lg mb-4"></p>
+    <div data-template-id="dev-info" class="canva-card rounded-xl p-4 mb-4">
+     <p data-template-id="dev-name" class="canva-text text-sm font-medium"></p>
+     <p data-template-id="dev-school" class="canva-text text-sm"></p>
+    </div>
+    <div data-template-id="instructions-box" class="canva-card rounded-xl p-4 mb-6 text-left">
+     <h2 data-template-id="instructions-title" class="canva-text font-bold mb-2"></h2>
+     <p data-template-id="instructions-text" class="canva-text text-sm leading-relaxed"></p>
+    </div><button data-template-id="start-button" class="canva-button px-8 py-4 rounded-full text-xl font-bold shadow-lg hover:scale-105 transition-transform" onclick="showScreen('screen-map')"></button>
+   </div>
+  </div><!-- LEVEL MAP SCREEN -->
+  <div id="screen-map" class="screen flex-col items-center justify-center min-h-screen p-6" style="min-height: calc(100 * min(var(--vh, 1vh), 1vh))">
+   <h2 data-template-id="map-title" class="canva-text text-2xl font-bold mb-2 text-center"></h2>
+   <p data-template-id="map-score" class="canva-text text-center mb-6"></p>
+   <div class="relative w-full max-w-sm mx-auto" style="height: 420px;">
+    <svg class="absolute inset-0 w-full h-full" viewbox="0 0 300 420" fill="none"><path d="M150 380 L80 310 L220 240 L100 170 L200 80" stroke="#e2e8f0" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round" />
+    </svg><button id="lvl-1" class="level-node absolute w-14 h-14 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-lg" style="left:calc(50% - 28px);top:350px;background:#10b981;" onclick="startLevel(0)">1</button> <button id="lvl-2" class="level-node absolute w-14 h-14 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-lg locked" style="left:calc(26% - 28px);top:275px;background:#3b82f6;" onclick="startLevel(1)">2</button> <button id="lvl-3" class="level-node absolute w-14 h-14 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-lg locked" style="left:calc(73% - 28px);top:205px;background:#8b5cf6;" onclick="startLevel(2)">3</button> <button id="lvl-4" class="level-node absolute w-14 h-14 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-lg locked" style="left:calc(33% - 28px);top:135px;background:#f59e0b;" onclick="startLevel(3)">4</button> <button id="lvl-5" class="level-node absolute w-14 h-14 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-lg locked" style="left:calc(66% - 28px);top:50px;background:#ef4444;" onclick="startLevel(4)">5</button>
+   </div>
+  </div><!-- GAME SCREEN -->
+  <div id="screen-game" class="screen flex-col items-center justify-center min-h-screen p-6" style="min-height: calc(100 * min(var(--vh, 1vh), 1vh))">
+   <div class="max-w-md w-full mx-auto fade-in">
+    <div class="flex justify-between items-center mb-4"><span id="game-level-label" class="font-bold text-lg" style="color:#fff;"></span> <span id="game-q-num" class="text-sm font-medium" style="color:#fff;"></span>
+    </div>
+    <div data-template-id="question-card" class="canva-card rounded-2xl p-6 shadow-xl">
+     <div id="angle-visual" class="angle-display mb-4"></div>
+     <p id="question-text" class="text-center font-bold text-lg mb-4" style="color:#1e293b;"></p>
+     <div id="options-container" class="grid grid-cols-2 gap-3"></div>
+    </div>
+    <div id="feedback-box" class="mt-4 p-4 rounded-xl text-center font-bold hidden"></div>
+   </div>
+  </div><!-- RESULT SCREEN -->
+  <div id="screen-result" class="screen flex-col items-center justify-center min-h-screen p-6 text-center" style="min-height: calc(100 * min(var(--vh, 1vh), 1vh))">
+   <div class="max-w-md mx-auto fade-in">
+    <div class="text-6xl mb-4">
+     🏆
+    </div>
+    <h2 data-template-id="result-title" class="canva-text text-3xl font-bold mb-2"></h2>
+    <p id="result-score" class="text-5xl font-bold mb-2" style="color:#f59e0b;"></p>
+    <p id="result-message" class="text-lg mb-6" style="color:#fff;"></p><button data-template-id="replay-button" class="canva-button px-8 py-4 rounded-full text-xl font-bold shadow-lg hover:scale-105 transition-transform" onclick="resetGame()"></button>
+   </div>
+  </div>
+  <script src="/_sdk/0754dd8df9d57b49.editing_sdk.js" integrity="sha512-yvKoMK4Ofz067LVljR1M05H+IiYMlPeB85tq/r60nkBNxvzYXf2rquTC3ObXq4eufSZVQ6Z6qWfK1GFj0HTO4w=="></script>
+  <script>
+        const levels = [
+            { name: "Sudut Lancip", questions: [
+                { angle: 45, q: "Sudut ini berukuran 45°. Termasuk jenis sudut apa?", options: ["Lancip","Siku-siku","Tumpul","Lurus"], answer: 0 },
+                { angle: 30, q: "Sudut 30° termasuk jenis sudut...", options: ["Tumpul","Lancip","Refleks","Siku-siku"], answer: 1 },
+                { angle: 60, q: "Berapa derajat sudut lancip? (pilih yang benar)", options: ["90°","180°","60°","120°"], answer: 2 }
+            ]},
+            { name: "Sudut Siku-siku", questions: [
+                { angle: 90, q: "Sudut ini membentuk huruf L. Berapa derajatnya?", options: ["45°","90°","180°","60°"], answer: 1 },
+                { angle: 90, q: "Sudut siku-siku biasa ditemukan di...", options: ["Ujung pensil","Pojok buku","Jarum jam pukul 6","Atap rumah"], answer: 1 },
+                { angle: 90, q: "Sudut 90° disebut juga sudut...", options: ["Lancip","Tumpul","Siku-siku","Lurus"], answer: 2 }
+            ]},
+            { name: "Sudut Tumpul", questions: [
+                { angle: 120, q: "Sudut ini lebih besar dari 90°. Jenis sudut apa?", options: ["Lancip","Siku-siku","Tumpul","Refleks"], answer: 2 },
+                { angle: 135, q: "Sudut 135° termasuk sudut...", options: ["Lancip","Tumpul","Lurus","Siku-siku"], answer: 1 },
+                { angle: 150, q: "Sudut tumpul berukuran antara...", options: ["0°-90°","90°-180°","180°-360°","Tepat 90°"], answer: 1 }
+            ]},
+            { name: "Sudut Lurus", questions: [
+                { angle: 180, q: "Sudut ini membentuk garis lurus. Berapa derajatnya?", options: ["90°","180°","270°","360°"], answer: 1 },
+                { angle: 180, q: "Sudut lurus sama dengan...", options: ["Setengah putaran","Seperempat putaran","Satu putaran","Tiga perempat putaran"], answer: 0 },
+                { angle: 180, q: "Contoh sudut lurus dalam kehidupan adalah...", options: ["Pojok meja","Penggaris lurus","Atap segitiga","Bola"], answer: 1 }
+            ]},
+            { name: "Sudut Refleks", questions: [
+                { angle: 270, q: "Sudut refleks berukuran lebih dari...", options: ["90°","180°","270°","360°"], answer: 1 },
+                { angle: 300, q: "Sudut 300° termasuk jenis sudut...", options: ["Tumpul","Lurus","Lancip","Refleks"], answer: 3 },
+                { angle: 240, q: "Sudut refleks berukuran antara...", options: ["0°-90°","90°-180°","180°-360°","Tepat 360°"], answer: 2 }
+            ]}
+        ];
+
+        let score = 0, currentLevel = 0, currentQ = 0, unlockedLevels = 1;
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if (id === 'screen-map') updateMap();
+        }
+
+        function updateMap() {
+            document.getElementById('map-score').textContent = `Skor: ${score}`;
+            for (let i = 0; i < 5; i++) {
+                const btn = document.getElementById(`lvl-${i+1}`);
+                if (i < unlockedLevels) { btn.classList.remove('locked'); }
+                else { btn.classList.add('locked'); }
+            }
+        }
+
+        function startLevel(lvl) {
+            if (lvl >= unlockedLevels) return;
+            currentLevel = lvl; currentQ = 0;
+            showScreen('screen-game');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const lvl = levels[currentLevel];
+            const q = lvl.questions[currentQ];
+            document.getElementById('game-level-label').textContent = `Level ${currentLevel+1}: ${lvl.name}`;
+            document.getElementById('game-q-num').textContent = `Soal ${currentQ+1}/${lvl.questions.length}`;
+            document.getElementById('question-text').textContent = q.q;
+            drawAngle(q.angle);
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'p-3 rounded-xl font-bold text-base transition-transform hover:scale-105 shadow';
+                btn.style.cssText = i === 0 ? 'background:#10b981;color:#fff;' : i === 1 ? 'background:#3b82f6;color:#fff;' : i === 2 ? 'background:#f59e0b;color:#fff;' : 'background:#ef4444;color:#fff;';
+                btn.textContent = opt;
+                btn.onclick = () => checkAnswer(i);
+                container.appendChild(btn);
+            });
+            document.getElementById('feedback-box').classList.add('hidden');
+        }
+
+        function drawAngle(deg) {
+            const vis = document.getElementById('angle-visual');
+            vis.innerHTML = `<div class="angle-line" style="transform:rotate(0deg);"></div><div class="angle-line" style="transform:rotate(-${deg}deg);"></div><div style="position:absolute;bottom:calc(50% - 4px);left:calc(50% - 4px);width:8px;height:8px;background:#1e293b;border-radius:50%;"></div>`;
+        }
+
+        function checkAnswer(idx) {
+            const q = levels[currentLevel].questions[currentQ];
+            const fb = document.getElementById('feedback-box');
+            fb.classList.remove('hidden');
+            if (idx === q.answer) {
+                score += 10;
+                fb.textContent = '✅ Hebat! Jawaban benar! +10 poin';
+                fb.style.cssText = 'background:#d1fae5;color:#065f46;';
+            } else {
+                fb.textContent = '❌ Belum tepat. Ayo coba lagi di soal berikutnya!';
+                fb.style.cssText = 'background:#fee2e2;color:#991b1b;';
+            }
+            setTimeout(() => {
+                currentQ++;
+                if (currentQ >= levels[currentLevel].questions.length) {
+                    if (currentLevel + 1 >= levels.length) { showResult(); }
+                    else { if (currentLevel + 1 >= unlockedLevels) unlockedLevels = currentLevel + 2; showScreen('screen-map'); }
+                } else { showQuestion(); }
+            }, 1500);
+        }
+
+        function showResult() {
+            showScreen('screen-result');
+            const total = levels.reduce((s, l) => s + l.questions.length, 0) * 10;
+            document.getElementById('result-score').textContent = `${score} / ${total}`;
+            const pct = score / total;
+            document.getElementById('result-message').textContent = pct >= 0.8 ? 'Luar biasa! Kamu ahli sudut! 🌟' : pct >= 0.5 ? 'Bagus! Terus belajar ya! 💪' : 'Jangan menyerah! Coba lagi! 🔥';
+        }
+
+        function resetGame() {
+            score = 0; currentLevel = 0; currentQ = 0; unlockedLevels = 1;
+            showScreen('screen-opening');
+        }
+
+        lucide.createIcons();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a17bf4c8d0de9d72',t:'MTc4MzQ4MDg1OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
